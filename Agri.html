@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Irrigation Information and Advisory System</title>
+    <link rel="stylesheet" href="crops.css">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <h1>Smart Irrigation Information and Advisory System</h1>
+        </div>
+        <nav aria-label="Primary navigation">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#devices">Devices</a>
+            <a href="#register">Register</a>
+            <a href="login.html">Login</a>
+            <a href="login.html" style="background-color: #2fd386; color: white; padding: 5px 12px; border-radius: 4px; font-weight: bold; margin-left: 10px;">Logout</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="home" class="card">
+            <h2>Welcome</h2>
+            <p>This system provides real-time irrigation monitoring and smart advisory information to farmers.</p>
+        </section>
+
+        <section id="services" class="card">
+            <h2>Our Services</h2>
+            <ul>
+                <li>Weather Forecasting</li>
+                <li>Soil Moisture Monitoring</li>
+                <li>Irrigation Scheduling</li>
+                <li>Crop Advisory Information</li>
+            </ul>
+        </section>
+
+        <section id="devices" class="devices-section">
+            <h2>System Devices</h2>
+            <div class="devices-grid">
+                <article class="card device-card">
+                    <h3>Soil Moisture Sensor</h3>
+                    <p>Detects soil moisture levels for efficient irrigation planning.</p>
+                    <p class="device-status">Moisture: <span id="moisture-level-value" class="status on" style="font-weight: bold; font-size: 1.2rem;">0%</span></p>
+                </article>
+                <article class="card device-card">
+                    <h3>Water Pump</h3>
+                    <p>Pumps water automatically when irrigation is needed.</p>
+                    <p class="device-status">Pump: <span id="pump-status-value" class="status off" style="font-weight: bold; font-size: 1.2rem;">OFF</span></p>
+                </article>
+                <article class="card device-card">
+                    <h3>Valve System</h3>
+                    <p>Controls water flow across different field zones.</p>
+                    <p class="device-status">Valve: <span class="status off">CLOSED</span></p>
+                </article>
+                <article class="card device-card">
+                    <h3>Weather Conditions</h3>
+                    <p>Today: <span id="weather" class="weather-badge">SUNNY</span></p>
+                </article>
+                <article class="card device-card">
+                    <h3>System Graph</h3>
+                    <div id="chart">Graph view coming soon</div>
+                </article>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- CROP ADVISORY PANEL -->
+            <!-- ========================================== -->
+            <div style="background: rgb; border-left: 5px solid #f6c23e; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-top: 20px; font-family: Arial, sans-serif;">
+                <div id="advisory-title-box" style="font-weight: bold; font-size: 1.2rem; color: #856404; margin-bottom: 8px;">System Initializing...</div>
+                <div id="advisory-body-box" style="color: #856404; font-size: 1rem; line-height: 1.5;">Waiting for incoming sensor data updates from the field.</div>
+            </div>
+            <!-- ========================================== -->
+
+        </section>
+
+        <section id="register" class="card form-card">
+            <h2>Farmer Registration</h2>
+            <form id="farmerForm" action="#" method="POST">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input id="fullname" name="fullname" type="text" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="Enter your email address" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">Farm Location</label>
+                    <input id="location" name="location" type="text" placeholder="Enter your farm location" required>
+                </div>
+                <div class="form-group">
+                    <label for="crop">Crop Type</label>
+                    <input id="crop" name="crop" type="text" placeholder="Enter the crop type" required>
+                </div>
+                <button type="submit">Register</button>
+                <p id="formMessage" class="form-message"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Smart Irrigation Advisory System</p>
+    </footer>
+
+    <script src="script.js"></script>
+    
+    <!-- ========================================== -->
+    <!-- FETCH ENGINE (JAVASCRIPT) -->
+    <!-- ========================================== -->
+    <script>
+    function updateDashboardUI() {
+        // Fetch data dynamically from your PHP API backend
+        fetch('http://localhost/smart_irrigation/backend/api.php')
+        .then(response => response.json())
+        .then(data => {
+            // 1. Update moisture level and pump status on the HTML elements
+            if (data.sensor) {
+                document.getElementById('moisture-level-value').innerText = data.sensor.moisture_level + "%";
+                document.getElementById('pump-status-value').innerText = data.sensor.pump_status;
+            }
+            
+            // 2. Update real-time advisory headers and context messages
+            if (data.advisory) {
+                document.getElementById('advisory-title-box').innerText = data.advisory.title;
+                document.getElementById('advisory-body-box').innerText = data.advisory.message;
+            }
+        })
+        .catch(error => console.error("Error connecting to Advisory API:", error));
+    }
+
+    // Refresh dashboard values automatically every 5 seconds (5000ms)
+    setInterval(updateDashboardUI, 5000);
+
+    // Initial call to load data immediately when page loads
+    updateDashboardUI();
+    </script>
+</body>
+</html>

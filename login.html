@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Irrigation - Login</title>
+    <link rel="stylesheet" href="login.css">
+
+</head>
+<body>
+    <div class="login-container">
+        <h2>Smart Irrigation System</h2>
+        <p>Please login to access your dashboard</p>
+        
+        <div id="error-message" class="error-msg"></div>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required placeholder="Enter username">
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required placeholder="Enter password">
+            </div>
+            
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+    </div>
+
+    <script>
+        // Listening for form submission
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent page from refreshing automatically
+
+            // Fetching user inputs
+            const usernameInput = document.getElementById('username').value;
+            const passwordInput = document.getElementById('password').value;
+            const errorDiv = document.getElementById('error-message');
+
+            // Hardcoded credentials for testing purposes
+            const validUsername = "admin";
+            const validPassword = "password123";
+
+            if (usernameInput === validUsername && passwordInput === validPassword) {
+                // Redirecting to the dashboard page upon successful login
+                window.location.href = "agri.html";
+            } else {
+                // Displaying error message on wrong credentials
+                errorDiv.textContent = "Invalid username or password. Please try again.";
+                errorDiv.style.display = "block";
+            }
+        });
+    </script>
+</body>
+</html>

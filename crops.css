@@ -1,0 +1,314 @@
+/* Smart Irrigation System CSS */
+:root {
+    --primary: #2a8f4a;
+    --secondary: #155b2f;
+    --surface: #ffffff;
+    --text: #1d2a1d;
+    --muted: #5d6d5d;
+    --bg: #eef7ef;
+    --shadow: 0 10px 28px rgba(18, 77, 34, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, var(--bg), #f7fbf7);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(90deg, var(--primary), #4ca96a);
+    color: #fff;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 16px 18px;
+    text-align: center;
+}
+
+.header-inner h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+nav {
+    background: rgba(21, 91, 47, 0.95);
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 16px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background: var(--primary);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 16px 48px;
+}
+
+.card {
+    background: var(--surface);
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.card h2,
+.card h3 {
+    margin-top: 0;
+    color: var(--secondary);
+}
+
+.card p,
+.card li {
+    color: var(--muted);
+}
+
+.card ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.devices-section {
+    padding: 26px;
+}
+
+.devices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.device-card {
+    padding: 22px;
+}
+
+.device-status {
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.status.on {
+    color: #155724;
+    background: #d4edda;
+}
+
+.status.off {
+    color: #721c24;
+    background: #f8d7da;
+}
+
+.weather-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgb;
+    color: #856404;
+    font-weight: 700;
+}
+
+#chart {
+    width: 100%;
+    min-height: 160px;
+    border-radius: 12px;
+    background: #f4f7f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.form-card {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d7dcd5;
+    border-radius: 10px;
+    background: #f9fbf9;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+}
+
+button,
+.btn {
+    width: 100%;
+    padding: 14px 18px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+button:hover,
+button:focus-visible,
+.btn:hover {
+    background: var(--secondary);
+    transform: translateY(-1px);
+}
+
+.bus-section {
+    background: linear-gradient(180deg, #f8fbf9, #eef7ef);
+}
+
+.bus-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 18px;
+}
+
+.schedule-card,
+.bus-form-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid #e2ece3;
+}
+
+.schedule-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.schedule-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #e7eee7;
+}
+
+.schedule-list li:last-child {
+    border-bottom: none;
+}
+
+.bus-message {
+    margin-top: 10px;
+    font-weight: 600;
+    min-height: 24px;
+}
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+.alert {
+    background:#ffe6e6;
+    border-left: 5px solid red;
+}
+
+footer {
+    background: var(--secondary);
+    color: #fff;
+    text-align: center;
+    padding: 18px 20px;
+}
+
+@media (max-width: 768px) {
+    nav {
+        gap: 10px;
+        padding: 12px 16px;
+    }
+
+    .container {
+        padding: 24px 16px 32px;
+    }
+
+    .card,
+    .devices-section {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 640px) {
+    .header-inner {
+        padding: 22px 12px 14px;
+    }
+
+    .container {
+        padding: 20px 12px 36px;
+    }
+
+    nav {
+        gap: 6px;
+    }
+
+    nav a {
+        padding: 8px 10px;
+    }
+
+    .bus-grid,
+    .devices-grid {
+        grid-template-columns: 1fr;
+    }
+
+    button,
+    .btn {
+        padding: 13px 16px;
+    }
+}
+
